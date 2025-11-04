@@ -1,0 +1,76 @@
+{
+  "start": {
+    "sender": "npc",
+    "text": "Hey, are you there? I have something to tell you.",
+    "choices": [
+      {
+        "text": "Yeah, what's up?",
+        "target": "whats_up"
+      },
+      {
+        "text": "Who is this?",
+        "target": "ask_who"
+      }
+    ]
+  },
+  "ask_who": {
+    "sender": "npc",
+    "text": "Oh, right. It's Alex. From class.",
+    "choices": [
+      {
+        "text": "Oh, hey Alex! What's up?",
+        "target": "whats_up"
+      }
+    ]
+  },
+  "whats_up": {
+    "sender": "npc",
+    "text": "I... I think I'm in trouble. I saw something I wasn't supposed to see.",
+    "choices": [
+      {
+        "text": "What are you talking about?!",
+        "target": "what_saw" 
+      },
+      {
+        "text": "You're not making any sense. I'm busy.",
+        "target": "busy"
+      }
+    ]
+  },
+  "what_saw": {
+    "sender": "npc",
+    "text": "Last night, at the old library. I saw them. They're not who we think they are. I can't talk here. Meet me.",
+    "choices": [
+      {
+        "text": "Okay. Where? (End Game)",
+        "target": "end_game"
+      }
+    ]
+  },
+  "busy": {
+    "sender": "npc",
+    "text": "Oh. Okay... forget I said anything.",
+    "choices": [
+      {
+        "text": "Fine. (End Game)",
+        "target": "end_game"
+      }
+    ]
+  },
+  "end_game": {
+    "sender": "npc",
+    "text": "GAME OVER. Thanks for playing.",
+    "end": true
+  },
+  "echo_1": {
+    "sender": "UNKNOWN",
+    "text": "You'll just make it worse. Like you always do.",
+    "type": "echo", 
+    "choices": [
+      {
+        "text": "What... who is this?",
+        "target": "what_saw"
+      }
+    ]
+  } 
+}

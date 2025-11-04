@@ -1,0 +1,284 @@
+.homepage-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100vh;
+  background-color: #f8f9fa; /* Bootstrap light gray */
+  padding: 1rem;
+
+  /* === NEW "VOID" BACKGROUND === */
+
+  /* 1. The Gradient: A mix of very dark, "atmospheric" colors. */
+  /* Feel free to change these colors! */
+  background: linear-gradient(
+    -45deg, 
+    #0a011a, /* Dark purple */
+    #0d0d0d, /* Dark gray / almost black */
+    #020024, /* Deep dark blue */
+    #140c1f  /* Another dark purple */
+  );
+  
+  /* 2. Make the gradient "huge" (4x the screen size) */
+  /* This is the key to making the movement slow and subtle. */
+  background-size: 400% 400%;
+  
+  /* 3. Apply our new animation */
+  /* It's named 'move-void', takes 30s, is 'infinite', and 'ease-in-out' for smooth speed. */
+  animation: move-void 30s ease-in-out infinite;
+}
+
+.notification-box {
+  /* --- Phone Shape (Same as before) --- */
+  max-width: 430px;
+  width: 100%;
+  height: 90vh;
+  max-height: 850px;
+  border-radius: 40px;
+  border: 8px solid #111;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  position: relative;
+
+  /* --- NEW Content Layout --- */
+
+  /* Replaces the plain white background with a dark, moody wallpaper */
+  background-image: linear-gradient(
+    180deg, 
+    rgba(10, 2, 20, 0.9), /* Dark purple */
+    rgba(2, 5, 25, 0.9)  /* Dark blue */
+  ), 
+  url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800'); /* Blurry mountain wallpaper */
+  background-size: cover;
+  background-position: center;
+
+  padding: 1rem; /* Padding for the "screen" edges */
+
+  /* Use Flexbox to stack Status Bar, Notification, and Prompt */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Pushes status bar to top, prompt to bottom */
+}
+
+/* This creates the "notch" at the top of the phone screen */
+.notification-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  
+  /* Center the notch */
+  left: 50%;
+  transform: translateX(-50%);
+  
+  /* Size of the notch (you can adjust this) */
+  width: 140px;
+  height: 30px;
+  
+  /* Make it black, like the bezel */
+  background: #111; 
+  
+  /* Round the bottom corners of the notch */
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+.tagline {
+  font-size: 1rem;
+  color: #333;
+  margin: 0;
+  margin-bottom: 0;
+  transition: none;
+}
+
+/* The GLITCH effect class */
+.tagline-glitch {
+  color: #f8f9fa; /* Flash the text to white */
+  animation: text-glitch 0.12s linear;
+}
+
+/* Container for the audio prompt at the bottom */
+.prompt-area {
+  /* This just holds the audio prompt at the bottom */
+  min-height: 50px;
+}
+
+/* This class is added by React when typing is done */
+.title-breathing {
+  /* This applies our 'breathing-opacity' animation.
+    It takes 4 seconds to complete one "breath",
+    it's 'infinite' so it loops forever,
+    and 'ease-in-out' makes the pulse smooth.
+  */
+  animation: breathing-opacity 4s ease-in-out infinite;
+}
+
+/* Glitch Animation Keyframes */
+@keyframes text-glitch {
+  0% {
+    text-shadow: -2px -2px 0 #ff0000, 2px 2px 0 #0000ff;
+    transform: translate(0);
+  }
+  25% {
+    text-shadow: 2px 2px 0 #ff0000, -2px -2px 0 #0000ff;
+    transform: translate(-1px, 1px);
+  }
+  50% {
+    text-shadow: -2px 2px 0 #ff0000, 2px -2px 0 #0000ff;
+    transform: translate(1px, -1px);
+  }
+  100% {
+    text-shadow: 2px -2px 0 #ff0000, -2px 2px 0 #0000ff;
+    transform: translate(0);
+  }
+}
+
+@keyframes move-void {
+  0% {
+    /* Start at the top-left */
+    background-position: 0% 0%;
+  }
+  50% {
+    /* Move to the bottom-right */
+    background-position: 100% 100%;
+  }
+  100% {
+    /* Move back to the top-left to loop smoothly */
+    background-position: 0% 0%;
+  }
+}
+
+.audio-prompt {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6); /* Muted white */
+  text-align: center;
+  margin-bottom: 2rem;
+  animation: fade-in 1.5s ease-in;
+}
+
+/* This is a re-usable fade-in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The full-screen black fader */
+.page-fader {
+  position: fixed; /* Cover the whole screen */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000; /* Pure black */
+  z-index: 9999; /* On top of everything */
+  
+  /* Apply the animation */
+  animation: fade-to-black 3s ease-out forwards;
+  /* 'forwards' ensures it stays at 100% opacity */
+}
+
+@keyframes fade-to-black {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* --- Status Bar --- */
+.status-bar {
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.status-bar-time {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.status-bar-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* --- Notification Widget --- */
+.notification-widget {
+  /* This creates the "frosted glass" look */
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* For Safari */
+
+  border-radius: 20px;
+  padding: 15px;
+  margin: 1rem;
+  color: #000;
+  text-decoration: none;
+
+  /* Shadow to lift it off the wallpaper */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+/* Make it "pop" when hovered */
+.notification-widget:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.notification-header {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.notification-icon {
+  /* This is the SVG icon */
+  margin-right: 8px;
+  color: #007aff; /* iOS blue */
+}
+
+.notification-app-name {
+  font-weight: 600;
+}
+
+.notification-time {
+  margin-left: 4px;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.notification-content {
+  margin-top: 5px;
+}
+
+.notification-sender {
+  font-weight: 700;
+  font-size: 1rem;
+  display: block; /* Puts it on its own line */
+  color: #000;
+}
+
+.developer-credit {
+  /* Pin it to the bottom-right of the page */
+  position: fixed;
+  bottom: 15px;
+  right: 20px;
+  
+  /* Make it subtle, not distracting */
+  color: rgba(255, 255, 255, 0.5); /* Muted 50% white */
+  font-size: 0.8rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  
+  /* Make sure it's above the background but below the fader */
+  z-index: 100;
+}
